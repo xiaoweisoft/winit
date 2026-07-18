@@ -129,7 +129,9 @@ impl RedrawRequester {
 }
 
 #[derive(Debug, Clone, Eq, PartialEq, Hash)]
-pub struct KeyEventExtra {}
+pub struct KeyEventExtra {
+    pub(crate) source: u32,
+}
 
 pub struct EventLoop<T: 'static> {
     pub(crate) android_app: AndroidApp,
@@ -476,7 +478,9 @@ impl<T: 'static> EventLoop<T> {
                                     location: keycodes::to_location(keycode),
                                     repeat: key.repeat_count() > 0,
                                     text,
-                                    platform_specific: KeyEventExtra {},
+                                    platform_specific: KeyEventExtra {
+                                        source: key.source().into(),
+                                    },
                                 },
                                 is_synthetic: false,
                             },

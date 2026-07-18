@@ -70,10 +70,24 @@
 //! 4. Pass a clone of the `AndroidApp` that your application receives to Winit when building your
 //!    event loop (as shown above).
 
+use crate::event::KeyEvent;
 use crate::event_loop::{ActiveEventLoop, EventLoop, EventLoopBuilder};
 use crate::window::{Window, WindowAttributes};
 
+use self::activity::input::Source;
 use self::activity::{AndroidApp, ConfigurationRef, Rect};
+
+/// Additional Android metadata for a keyboard or controller key event.
+pub trait KeyEventExtAndroid {
+    /// Returns the Android input source attached to the original key event.
+    fn source(&self) -> Source;
+}
+
+impl KeyEventExtAndroid for KeyEvent {
+    fn source(&self) -> Source {
+        self.platform_specific.source.into()
+    }
+}
 
 /// Additional methods on [`EventLoop`] that are specific to Android.
 pub trait EventLoopExtAndroid {
